@@ -2,8 +2,8 @@
 session_start();
 $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['adsub'])){
-	$username=$_POST['username1'];
-	$password=$_POST['password2'];
+	$username=mysqli_real_escape_string($con,$_POST['username1']);
+	$password=mysqli_real_escape_string($con,$_POST['password2']);
 	$query="select * from admintb where username='$username' and password='$password';";
 	$result=mysqli_query($con,$query);
 	if(mysqli_num_rows($result)==1)

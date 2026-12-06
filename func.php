@@ -2,8 +2,8 @@
 session_start();
 $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['patsub'])){
-	$email=$_POST['email'];
-	$password=$_POST['password2'];
+	$email=mysqli_real_escape_string($con,$_POST['email']);
+	$password=mysqli_real_escape_string($con,$_POST['password2']);
 	$query="select * from patreg where email='$email' and password='$password';";
 	$result=mysqli_query($con,$query);
 	if(mysqli_num_rows($result)==1)

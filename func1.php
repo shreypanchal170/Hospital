@@ -2,8 +2,8 @@
 session_start();
 $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['docsub1'])){
-	$dname=$_POST['username3'];
-	$dpass=$_POST['password3'];
+	$dname=mysqli_real_escape_string($con,$_POST['username3']);
+	$dpass=mysqli_real_escape_string($con,$_POST['password3']);
 	$query="select * from doctb where username='$dname' and password='$dpass';";
 	$result=mysqli_query($con,$query);
 	if(mysqli_num_rows($result)==1)
